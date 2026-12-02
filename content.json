@@ -1,0 +1,167 @@
+{
+  "site": {
+    "url": "https://tushar2393.github.io",
+    "custom_domain": "[PLACEHOLDER: custom domain, e.g. tushar.dev]",
+    "name": "Tushar Khandelwal",
+    "email": "t.khandelwal.r@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/tushar-khandelwal/",
+    "x": "[PLACEHOLDER: X profile URL]",
+    "github": "[PLACEHOLDER: GitHub profile URL]",
+    "booking": "[PLACEHOLDER: Cal.com or Calendly booking URL]",
+    "reply_note": "[PLACEHOLDER: e.g. I reply within 24 hours]",
+    "status_chip": "Taking on [PLACEHOLDER: 1-2] founder partnerships [PLACEHOLDER: month year]",
+    "headshot_alt": "Headshot of Tushar Khandelwal [PLACEHOLDER: replace assets/img/headshot.jpg with a real 4:5 photo]",
+    "resume_pdf": "[PLACEHOLDER: add resume.pdf to the repo and set this to /resume.pdf]",
+    "analytics_domain": "[PLACEHOLDER: analytics domain, e.g. tushar2393.github.io]"
+  },
+  "nav": [
+    { "label": "Work", "href": "/#work" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Now", "href": "/now/" },
+    { "label": "Writing", "href": "/writing/" }
+  ],
+  "positioning_a": "I build and sell AI that does healthcare's paperwork, and I'll do it for your startup.",
+  "positioning_italic_word": "your startup",
+  "subline": "Director of AI/ML Product at Assured Health, ex-Innovaccer, Thirty Madison, MathWorks. I've led 15 engineers shipping production agents for payer enrollment and credentialing.",
+  "metrics": [
+    { "value": "15 engineers", "label": "led across AI/ML product", "case": "/about/#timeline", "case_label": "the experience timeline" },
+    { "value": "95%+", "label": "extraction accuracy in production", "case": "/work/document-agent/", "case_label": "the document agent" },
+    { "value": "60M+", "label": "covered lives via payer partnerships", "case": "/about/#timeline", "case_label": "Real-Time Benefit Check" },
+    { "value": "$2M", "label": "new revenue from a 0-to-1 LLM product", "case": "/about/#timeline", "case_label": "Pre-Visit Summary" }
+  ],
+  "help": [
+    { "title": "Sell", "text": "First customers in US healthcare ops and RCM, and in India and Asia. Cold outreach, discovery calls, pilots, and references from the payer world that open doors." },
+    { "title": "Shape the product", "text": "Find the workflow worth automating, scope the MVP, and set up the evals and feedback loops that make an agent trustworthy enough to ship." },
+    { "title": "Build", "text": "Hands-on with browser, voice and document agents, multi-agent systems, and the integrations that carry a product into production." }
+  ],
+  "help_footline": "Sales, product, or just building, wherever the bottleneck is.",
+  "cases": [
+    {
+      "slug": "browser-agent",
+      "title": "The agent that fills any form",
+      "company": "Assured Health",
+      "year": "2025",
+      "tags": ["Browser agent", "LLM page understanding", "Computer vision", "Human-in-the-loop"],
+      "context": "At Assured Health, a 15-engineer AI/ML org building agentic credentialing automation for US healthcare. I lead AI/ML product strategy for the 0-to-1 business.",
+      "problem": "Provider enrollment means hand-keying the same data into a dozen different payer and credentialing portals, each with its own forms, quirks, and ways to fail silently.",
+      "constraints": ["HIPAA and payer compliance on every screen", "Payer portals change layout without notice", "A wrong field can stall an enrollment for weeks, so accuracy outranks speed", "Human-in-the-loop checkpoints where the stakes are highest"],
+      "built": "I designed and shipped an agentic browser co-pilot that reads a portal the way a person does: LLM-driven page understanding for layout and labels, computer vision for the parts DOM parsing misses, and tool-use orchestration to fill, submit, and verify. Where a wrong field is expensive, the agent stops and asks a human.",
+      "measured": "[PLACEHOLDER: how it was measured, e.g. held-out portal test set, weekly eval suite, A/B on live enrollments]",
+      "results": [
+        { "value": "10x", "label": "productivity gain on automated workflows", "baseline": "[PLACEHOLDER: baseline, e.g. enrollments per operator per day before the agent]" },
+        { "value": "Hours to minutes", "label": "manual data entry per enrollment", "baseline": "[PLACEHOLDER: baseline minutes per enrollment]" }
+      ],
+      "differently": "[PLACEHOLDER: what you'd do differently, one honest paragraph]"
+    },
+    {
+      "slug": "payer-correspondence",
+      "title": "Reading every letter payers send",
+      "company": "Assured Health",
+      "year": "2025",
+      "tags": ["Multi-agent systems", "LLM classifier", "Workflow automation"],
+      "context": "Same 15-engineer AI/ML org at Assured Health. Payer correspondence is the inbox no one in enrollment wants to own, and the one nothing works without.",
+      "problem": "Payers respond by email, thousands a month, each meaning something different: a status update, a document request, an enrollment confirmation, a follow-up.",
+      "constraints": ["Misrouting an email sends the wrong workflow, which costs days", "Every payer writes differently, so intents overlap", "Responses often gate the next step of an enrollment", "Compliance: patient and provider data stays inside the system"],
+      "built": "I architected a multi-agent correspondence system: an LLM classifier routes every inbound payer email by intent, and each intent hands off to a specialised agent engineered to execute its workflow end to end, from document requests to enrollment confirmations.",
+      "measured": "[PLACEHOLDER: how it was measured, e.g. routing accuracy on labelled samples, PEAR turnaround dashboard]",
+      "results": [
+        { "value": "10x faster", "label": "PEAR (payer enrollment response) turnaround", "baseline": "[PLACEHOLDER: baseline turnaround, e.g. days before the system]" },
+        { "value": "Zero", "label": "SLA misses on enrollment cycles", "baseline": "[PLACEHOLDER: baseline SLA miss rate]" }
+      ],
+      "differently": "[PLACEHOLDER: what you'd do differently, one honest paragraph]"
+    },
+    {
+      "slug": "voice-agent",
+      "title": "The voice agent that calls payers back",
+      "company": "Assured Health",
+      "year": "2025",
+      "tags": ["Voice AI", "Vapi", "Bland", "Compliance-first design"],
+      "context": "Same 15-engineer AI/ML org at Assured Health. Enrollment verification lives on payer phone lines, between hold music and hold music.",
+      "problem": "Verifying enrollment means calling payer phone lines, sitting on hold, and asking the same five questions, all day, every day.",
+      "constraints": ["A compliance-first verify-first policy: the agent confirms before it acts", "Callers must be understood correctly, and misheard provider IDs are costly", "Every call is a compliance surface", "Payer phone systems are hostile by design"],
+      "built": "I launched a production voice AI agent on Vapi and Bland infrastructure that autonomously calls payers to verify enrollment status, retrieve provider IDs, and confirm demographics, under a strict verify-first policy where the agent confirms what it heard before acting on it.",
+      "measured": "[PLACEHOLDER: how it was measured, e.g. verification accuracy vs human spot checks, call deflection rate]",
+      "results": [
+        { "value": "Fully replaced", "label": "the manual payer call workflow", "baseline": "[PLACEHOLDER: baseline, e.g. calls per week handled by the team]" }
+      ],
+      "differently": "[PLACEHOLDER: what you'd do differently, one honest paragraph]"
+    },
+    {
+      "slug": "document-agent",
+      "title": "Documents that read themselves",
+      "company": "Assured Health",
+      "year": "2025",
+      "tags": ["Document understanding", "Multi-model routing", "Fine-tuning"],
+      "context": "Same 15-engineer AI/ML org at Assured Health. Credentialing runs on PDFs, and every PDF has a hundred ways to be slightly wrong.",
+      "problem": "Credentialing PDFs, hundreds of fields each, zero tolerance for a wrong NPI or a missed date.",
+      "constraints": ["Field-level accuracy matters more than document-level fluency", "No single model wins on every field type", "Output feeds a compliance-sensitive pipeline", "Cost per document scales with volume"],
+      "built": "I shipped a multi-model document-understanding agent that routes each extraction across GPT-4, Claude, and custom fine-tuned models, mapping fields into credentialing forms with per-field confidence rather than one model for everything.",
+      "measured": "[PLACEHOLDER: how it was measured, e.g. field-level accuracy on a labelled eval set, cost per document]",
+      "results": [
+        { "value": "-50%", "label": "operational cost on credentialing document processing", "baseline": "[PLACEHOLDER: baseline cost per document or per month]" },
+        { "value": "95%+", "label": "field-level extraction accuracy in production", "baseline": "[PLACEHOLDER: single-model accuracy before routing]" }
+      ],
+      "differently": "[PLACEHOLDER: what you'd do differently, one honest paragraph]"
+    }
+  ],
+  "earlier": [
+    { "title": "Pre-Visit Summary", "org": "Innovaccer", "years": "2024", "text": "0-to-1 LLM product over unstructured EHR data, surfacing point-of-care insights. $2M in new revenue and measurably lower cognitive load for providers, grounded by RAG across Epic, Athena, and Cerner." },
+    { "title": "Real-Time Benefit Check", "org": "Thirty Madison", "years": "2023", "text": "Launched across the clinical tooling stack via DoseSpot and Surescripts integrations, enabling a UnitedHealthcare partnership and payer coverage to 60M+ lives." },
+    { "title": "Research-automation app", "org": "MathWorks", "years": "2018 - 2022", "text": "Built a research-automation web app for the UX organization: interviewing customers, defining requirements, prototyping, shipping. Saved the UX team 8 weeks of annual effort and lifted product NPS from 40 to 60." }
+  ],
+  "steps": [
+    { "n": "01", "title": "A 20-minute call", "text": "You bring your bottleneck. I bring the questions. We figure out if I can move it and what that would take." },
+    { "n": "02", "title": "A two-week sprint", "text": "[PLACEHOLDER: confirm engagement shape] on your biggest bottleneck: selling, scoping, or shipping, side by side with your team." },
+    { "n": "03", "title": "Keep going if it's working", "text": "If the sprint moves the needle, we extend. If it doesn't, you keep everything I built and wrote down." }
+  ],
+  "building_now": [
+    { "name": "UniIntel", "text": "[PLACEHOLDER: one-line description]", "link": "[PLACEHOLDER: UniIntel link, or say in private beta]" },
+    { "name": "AI WhatsApp receptionist for clinics", "text": "[PLACEHOLDER: one-line description]", "link": "[PLACEHOLDER: demo link]" },
+    { "name": "Airtribe mentoring + AI workshops", "text": "Mentor with Airtribe and running AI education workshops. [PLACEHOLDER: workshop names, dates, attendee counts]", "link": "[PLACEHOLDER: Airtribe or workshop link]" }
+  ],
+  "testimonials": {
+    "enabled": false,
+    "note": "Set enabled to true in content.json once at least 2 real quotes exist.",
+    "items": [
+      { "quote": "[PLACEHOLDER: quote]", "name": "[PLACEHOLDER: name]", "role": "[PLACEHOLDER: role, company]", "photo": "[PLACEHOLDER: photo]" },
+      { "quote": "[PLACEHOLDER: quote]", "name": "[PLACEHOLDER: name]", "role": "[PLACEHOLDER: role, company]", "photo": "[PLACEHOLDER: photo]" },
+      { "quote": "[PLACEHOLDER: quote]", "name": "[PLACEHOLDER: name]", "role": "[PLACEHOLDER: role, company]", "photo": "[PLACEHOLDER: photo]" }
+    ]
+  },
+  "experience": [
+    { "role": "Director, Product Management - AI/ML", "org": "Assured Health", "where": "Pune, India", "dates": "Jun 2025 - Present", "text": "Leading AI/ML product strategy for a 15-engineer org driving agentic credentialing automation. Built the AI portfolio prioritisation framework (10x cost-effectiveness across automated workflows) and the eval, A/B, and human-in-the-loop infrastructure behind a 40% post-launch performance lift." },
+    { "role": "Senior Product Manager - Provider Copilot Strategy", "org": "Innovaccer", "where": "Noida, India", "dates": "Aug 2024 - Apr 2025", "text": "Led 0-to-1 LLM products for providers: Pre-Visit Summary ($2M new revenue), clinical decision support, care-gap detection, and FHIR-compliant multi-tenant data architecture across Epic, Athena, and Cerner. Led GTM for the AI provider-facing product line." },
+    { "role": "Lead Technical Product Manager - ML, Care, Revenue Cycle", "org": "Thirty Madison", "where": "San Francisco, CA", "dates": "May 2022 - Jul 2024", "text": "LLM insurance-card transcription (50% ops overhead cut, 10% patient conversion lift), LLM template-response assistant for provider-patient messaging, care fees across a $100M+ brand, Real-Time Benefit Check to 60M+ covered lives, and a unified FHIR platform migration on MedPlum." },
+    { "role": "Platform Product Manager", "org": "MathWorks", "where": "Boston, MA", "dates": "Jan 2018 - Apr 2022", "text": "Product strategy and end-to-end delivery for B2C web developer tools in the MATLAB family: 10% developer productivity improvement, materially fewer released bugs." },
+    { "role": "M.S. Engineering Management", "org": "Northeastern University", "where": "Boston, MA", "dates": "2017 - 2018", "text": "" },
+    { "role": "B.E. Electronics", "org": "University of Pune", "where": "Pune, India", "dates": "2010 - 2014", "text": "" }
+  ],
+  "about_narrative": [
+    "I was born and raised in Pune, studied Electronics at the University of Pune, and in 2017 landed in Boston for a master's in engineering management at Northeastern. Four years at MathWorks taught me how tools get built for people who build everything else.",
+    "In 2022 I moved to San Francisco to join Thirty Madison, a healthtech unicorn serving over a million US patients, and met the problem I've stayed on since: not the medicine, the paperwork. Insurance cards, claims, payer coverage for 60 million lives.",
+    "Today I'm back in Pune, directing AI/ML product at Assured Health and leading a 15-engineer org that ships browser, voice, and document agents into US payer workflows. I bridge the two worlds: the US healthcare system's hardest operational problems, and India's deepest AI engineering bench.",
+    "I've done both 0-to-1 and 1-to-10, and the part I love most is the seam between them: finding the workflow worth automating, shipping the agent, then selling it."
+  ],
+  "toolkit": [
+    { "title": "AI and agentic systems", "text": "Multi-agent orchestration, tool use and function calling, browser-automation agents, voice AI agents, computer vision, human-in-the-loop design." },
+    { "title": "AI/ML methods and tooling", "text": "LLMs (GPT-4, Claude), RAG, fine-tuning, prompt engineering, online and offline evals, embeddings, MLOps, A/B testing for AI, Vapi, Bland, OpenAI and Anthropic APIs." },
+    { "title": "Healthcare domain", "text": "FHIR, HIPAA, EHR integration (Epic, Athena, Cerner), payer enrollment, credentialing, revenue cycle management, value-based care." },
+    { "title": "Foundations", "text": "GraphQL, SQL, Python, JavaScript, MongoDB, Snowflake, Looker, REST APIs. Product: 0-to-1 launches, GTM strategy, KPI definition, cross-functional leadership." }
+  ],
+  "now_page": {
+    "updated": "[PLACEHOLDER: last updated date]",
+    "sections": [
+      { "title": "Building at work", "text": "Director of AI/ML Product at Assured Health, leading a 15-engineer org on agentic credentialing automation: browser agents, payer correspondence agents, voice agents, and multi-model document understanding." },
+      { "title": "Building on the side", "text": "UniIntel, US dental insurance verification [PLACEHOLDER: one line + link or in private beta]. An AI WhatsApp receptionist for clinics [PLACEHOLDER: one line + demo link]." },
+      { "title": "Teaching", "text": "Mentor with Airtribe and running AI education workshops [PLACEHOLDER: workshop names, dates, attendee counts]." },
+      { "title": "Reading", "text": "[PLACEHOLDER: what you're reading right now]" },
+      { "title": "Based in", "text": "Pune, India, working US hours [PLACEHOLDER: adjust if needed]." }
+    ]
+  },
+  "writing": {
+    "posts": [
+      { "title": "[PLACEHOLDER: post title, e.g. What shipping voice agents into payer workflows taught me about evals]", "date": "[PLACEHOLDER: date]", "excerpt": "[PLACEHOLDER: two-sentence excerpt]", "status": "placeholder" },
+      { "title": "[PLACEHOLDER: post title, e.g. RCM automation: where agents actually earn their keep]", "date": "[PLACEHOLDER: date]", "excerpt": "[PLACEHOLDER: two-sentence excerpt]", "status": "placeholder" }
+    ]
+  }
+}
