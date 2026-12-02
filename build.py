@@ -129,7 +129,7 @@ def build_home():
       <p class="subline">{PH(C['subline'])}</p>
       {cta_row()}
     </div>
-    <img class="hero-photo" src="/assets/img/headshot.jpg" width="800" height="1000" alt="{E(S['headshot_alt'])}">
+    <img class="hero-photo" src="/assets/img/headshot.webp" width="800" height="1000" alt="{E(S['headshot_alt'])}">
   </div>
 </div>
 <div class="logo-row"><div class="wrap">
