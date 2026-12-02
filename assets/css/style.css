@@ -38,7 +38,7 @@ section{padding:96px 0}
 .logo{font-family:Fraunces,serif;font-size:20px;color:var(--text);text-decoration:none}
 .logo span{color:var(--accent-text)}
 .nav-menu{margin-left:auto;display:flex;align-items:center;gap:26px}
-.nav-menu>a{color:var(--muted);text-decoration:none;font-size:15px;transition:color .15s}
+.nav-menu>a:not(.btn){color:var(--muted);text-decoration:none;font-size:15px;transition:color .15s}
 .nav-menu>a:hover{color:var(--text)}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--border);border-radius:10px;width:42px;height:42px;cursor:pointer;position:relative}
 .menu-btn span{position:absolute;left:11px;right:11px;height:2px;background:var(--text);transition:.2s}
