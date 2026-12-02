@@ -1,20 +1,463 @@
----
-layout: default
----
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tushar Khandelwal — Product, AI/ML</title>
+<meta name="description" content="Director of AI/ML Product Management. Building agentic AI for US healthcare: credentialing automation, payer workflows, voice agents. From Pune to Silicon Valley.">
+<meta property="og:title" content="Tushar Khandelwal — Product, AI/ML">
+<meta property="og:description" content="From Pune to the front lines of American healthcare. Building agentic AI products that ship.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23E8683C'/><text x='32' y='42' font-family='Georgia' font-size='26' fill='%23120F0C' text-anchor='middle' font-weight='bold'>TK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0D0B; --bg2:#14120F; --panel:#1A1714; --line:#2A251F;
+  --text:#F2EDE3; --muted:#9C948A; --dim:#6E675E;
+  --accent:#E8683C; --accent-soft:rgba(232,104,60,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#120F0C}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+.serif{font-family:Fraunces,Georgia,serif}
+.mono{font-family:'IBM Plex Mono',monospace}
 
-<div class="home">
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:100;width:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(14,13,11,.75);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .inner{max-width:1080px;margin:0 auto;padding:0 32px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Fraunces,serif;font-size:20px;font-weight:500;letter-spacing:.01em}
+.logo b{color:var(--accent);font-weight:500}
+.navlinks{display:flex;gap:30px;font-size:13.5px;color:var(--muted)}
+.navlinks a{position:relative;transition:color .2s}
+.navlinks a:hover{color:var(--text)}
+.navlinks a.active{color:var(--text)}
+.navlinks a.active::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--accent)}
 
-  <h1>Posts</h1>
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 80px}
+.hero::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 50% at 75% 15%, rgba(232,104,60,.09), transparent 65%),
+  radial-gradient(ellipse 50% 40% at 15% 85%, rgba(232,104,60,.05), transparent 60%);
+  pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;width:fit-content;margin-bottom:38px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#5FB877;box-shadow:0 0 10px #5FB877;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(44px,7.2vw,88px);line-height:1.04;letter-spacing:-.015em;max-width:14ch}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{margin-top:34px;max-width:58ch;font-size:18.5px;color:var(--muted)}
+.hero-sub b{color:var(--text);font-weight:500}
+.hero-cta{display:flex;gap:16px;margin-top:42px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:600;transition:.2s;border:1px solid transparent}
+.btn.fill{background:var(--accent);color:#120F0C}
+.btn.fill:hover{background:#F07A4E;transform:translateY(-2px)}
+.btn.line{border-color:var(--line);color:var(--text)}
+.btn.line:hover{border-color:var(--accent);color:var(--accent)}
+.scroll-hint{position:absolute;bottom:36px;left:32px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.scroll-hint::after{content:'';width:1px;height:44px;background:linear-gradient(var(--dim),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-  <ul class="posts">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-        <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-      </li>
-    {% endfor %}
-  </ul>
+/* section chrome */
+section{padding:110px 0}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.kicker::after{content:'';height:1px;width:56px;background:var(--line)}
+h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.12;letter-spacing:-.01em;max-width:22ch}
+h2 em{font-style:italic;color:var(--accent)}
+.sec-lede{margin-top:20px;max-width:60ch;color:var(--muted);font-size:17px}
 
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.stat{padding:44px 28px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);transition:background .3s}
+.stat:nth-child(3n){border-right:none}
+.stat:hover{background:var(--bg2)}
+.stat .num{font-family:Fraunces,serif;font-size:clamp(34px,4.5vw,52px);font-weight:400;line-height:1;color:var(--text)}
+.stat .num i{font-style:normal;color:var(--accent)}
+.stat .cap{margin-top:12px;font-size:14px;color:var(--muted);max-width:24ch}
 
-</div>
+/* journey */
+.journey{position:relative;margin-top:64px;padding-left:44px}
+.journey::before{content:'';position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent) 0%,var(--line) 85%)}
+.chapter{position:relative;padding:0 0 64px}
+.chapter:last-child{padding-bottom:0}
+.chapter::before{content:'';position:absolute;left:-40px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.chapter .when{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.1em;color:var(--accent);margin-bottom:10px}
+.chapter h3{font-family:Fraunces,serif;font-weight:400;font-size:26px;margin-bottom:12px}
+.chapter p{color:var(--muted);max-width:62ch}
+.chapter p b{color:var(--text);font-weight:500}
+
+/* work */
+.case{margin-top:80px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,var(--bg2),var(--bg));overflow:hidden;transition:border-color .3s}
+.case:hover{border-color:#3A332B}
+.case-head{padding:44px 48px 0;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.case-num{font-family:Fraunces,serif;font-size:15px;color:var(--accent);font-weight:600}
+.case h3{font-family:Fraunces,serif;font-weight:400;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.01em}
+.case-meta{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.meta-chip{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+.case-body{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;padding:38px 48px 48px}
+.narr .label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:26px 0 8px}
+.narr .label:first-child{margin-top:0}
+.narr p{color:var(--muted);font-size:15.5px}
+.narr p b{color:var(--text);font-weight:500}
+.outcomes{display:flex;flex-direction:column;gap:16px}
+.outcome{border:1px solid var(--line);border-radius:16px;padding:24px 26px;background:var(--panel);transition:border-color .25s,transform .25s}
+.outcome:hover{border-color:var(--accent);transform:translateX(4px)}
+.outcome .val{font-family:Fraunces,serif;font-size:40px;line-height:1;color:var(--accent)}
+.outcome .val small{font-size:22px}
+.outcome .why{margin-top:9px;font-size:14px;color:var(--muted)}
+
+/* earlier */
+.earlier{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.mini{border:1px solid var(--line);border-radius:18px;padding:30px;transition:.25s;background:var(--bg2)}
+.mini:hover{border-color:#3A332B;transform:translateY(-4px)}
+.mini h4{font-family:Fraunces,serif;font-weight:400;font-size:20px;margin-bottom:4px}
+.mini .org{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.mini p{font-size:14px;color:var(--muted)}
+
+/* experience */
+.jobs{margin-top:56px}
+.job{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:30px 0;border-top:1px solid var(--line);transition:background .25s}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job:hover .role{color:var(--accent)}
+.job .dates{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--dim);padding-top:4px}
+.job .role{font-weight:600;font-size:17px;transition:color .2s}
+.job .org{font-size:14.5px;color:var(--muted);margin-top:2px}
+.job .desc{font-size:14.5px;color:var(--muted);margin-top:10px;max-width:66ch}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
+.skill{border:1px solid var(--line);border-radius:18px;padding:30px 32px;background:var(--bg2)}
+.skill h4{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.skill p{font-size:14.5px;color:var(--muted)}
+
+/* footer */
+.cta-final{padding:140px 0 120px;text-align:center;position:relative}
+.cta-final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 100%,rgba(232,104,60,.08),transparent 70%);pointer-events:none}
+.cta-final h2{margin:0 auto;max-width:18ch}
+.cta-final .sub{color:var(--muted);margin-top:22px}
+.contact-row{display:flex;gap:18px;justify-content:center;margin-top:44px;flex-wrap:wrap}
+footer .legal{border-top:1px solid var(--line);padding:34px 0;display:flex;justify-content:space-between;font-size:13px;color:var(--dim);flex-wrap:wrap;gap:10px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.badge .dot,.scroll-hint::after{animation:none}}
+@media (max-width:860px){
+  .case-body{grid-template-columns:1fr;gap:30px;padding:30px 28px 36px}
+  .case-head{padding:32px 28px 0}
+  .case-meta{margin-left:0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3n){border-right:1px solid var(--line)}
+  .stat:nth-child(2n){border-right:none}
+  .skills,.earlier{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+  .journey{padding-left:36px}
+  .chapter::before{left:-32px}
+  section{padding:80px 0}
+  .navlinks{gap:18px;font-size:12.5px}
+  .scroll-hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<nav id="nav">
+  <div class="inner">
+    <a class="logo" href="#top">Tushar <b>Khandelwal</b></a>
+    <div class="navlinks">
+      <a href="#journey">Story</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span>OPEN TO CONVERSATIONS · PRODUCT LEADERSHIP, AI/ML</div>
+    <p class="eyebrow">Director of AI/ML Product · Assured Health</p>
+    <h1>From Pune to the front lines of <em>American healthcare.</em></h1>
+    <p class="hero-sub">I lead AI/ML product at <b>Assured Health</b>, building agentic systems that automate the paperwork between doctors, payers, and patients. Ten years, four companies, one obsession: <b>make the machines do the boring parts so people can do the human parts.</b></p>
+    <div class="hero-cta">
+      <a class="btn fill" href="mailto:t.khandelwal.r@gmail.com">Get in touch</a>
+      <a class="btn line" href="#work">See the work</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<section id="numbers" style="padding-top:20px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="num">$10<i>M</i></div><div class="cap">ARR 0-to-1 business built and led</div></div>
+      <div class="stat reveal"><div class="num">15</div><div class="cap">engineers led across AI/ML product</div></div>
+      <div class="stat reveal"><div class="num">10<i>x</i></div><div class="cap">faster payer workflows, SLA misses eliminated</div></div>
+      <div class="stat reveal"><div class="num">60<i>M+</i></div><div class="cap">covered lives reached through payer partnerships</div></div>
+      <div class="stat reveal"><div class="num">95<i>%+</i></div><div class="cap">field accuracy on automated document extraction</div></div>
+      <div class="stat reveal"><div class="num">50<i>%</i></div><div class="cap">operational cost cut on credentialing work</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <p class="kicker reveal">The story</p>
+    <h2 class="reveal">Four cities. One problem worth a decade.</h2>
+    <p class="sec-lede reveal">The best product managers I've worked with taught me to fall in love with a problem, not a solution. Mine turned out to be the least glamorous, most broken system in US tech.</p>
+    <div class="journey">
+      <div class="chapter reveal">
+        <div class="when">2010 — 2014 · PUNE, INDIA</div>
+        <h3>Where it started</h3>
+        <p>B.E. in Electronics at the <b>University of Pune</b>. First lines of code, first instincts for how systems break. No idea yet that both would carry me 8,000 miles.</p>
+      </div>
+      <div class="chapter reveal">
+        <div class="when">2017 — 2022 · BOSTON, MASSACHUSETTS</div>
+        <h3>Learning the craft</h3>
+        <p>M.S. in Engineering Management at <b>Northeastern</b>, then four years as a Platform PM at <b>MathWorks</b> building web developer tools for the MATLAB family. Learned how tools get built for people who build everything else, and shipped a research-automation app that saved the UX org 8 weeks a year.</p>
+      </div>
+      <div class="chapter reveal">
+        <div class="when">2022 — 2024 · SAN FRANCISCO, CALIFORNIA</div>
+        <h3>Finding the real problem</h3>
+        <p><b>Thirty Madison</b>, a healthtech unicorn serving over a million US patients. Lead Technical PM for ML across care and revenue cycle. There I met the problem hiding under American healthcare: not the medicine, the paperwork. Insurance cards, claims, payer coverage for 60 million lives.</p>
+      </div>
+      <div class="chapter reveal">
+        <div class="when">NOW · ASSURED HEALTH</div>
+        <h3>The same problem, with agents</h3>
+        <p>Director of AI/ML Product, leading 15 engineers on a <b>$10M ARR 0-to-1 business</b> in agentic credentialing automation. Browser agents, voice agents, multi-agent workflows, all pointed at the tangle I first saw from San Francisco. This time the machines do the work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <p class="kicker reveal">Selected work</p>
+    <h2 class="reveal">Products that <em>shipped</em>, with the numbers to prove it.</h2>
+    <p class="sec-lede reveal">Every figure below comes from a system running in production, not a plan on a roadmap.</p>
+
+    <article class="case reveal">
+      <div class="case-head">
+        <span class="case-num">01</span>
+        <h3>The agent that fills any form</h3>
+        <div class="case-meta"><span class="meta-chip">ASSURED HEALTH</span><span class="meta-chip">2025</span><span class="meta-chip">PRODUCT DESIGN + AI ARCHITECTURE</span></div>
+      </div>
+      <div class="case-body">
+        <div class="narr">
+          <p class="label">The problem</p>
+          <p>Getting a provider enrolled with a US payer means hand-keying the same data into a dozen different web portals, each with its own forms, quirks, and ways to fail silently.</p>
+          <p class="label">What I built</p>
+          <p>Designed and shipped an <b>agentic browser co-pilot</b> that reads a portal the way a person does: LLM-driven page understanding, computer vision, and tool-use orchestration, with human-in-the-loop checkpoints where accuracy matters most.</p>
+        </div>
+        <div class="outcomes">
+          <div class="outcome"><div class="val">10x</div><div class="why">productivity gain across automated workflows</div></div>
+          <div class="outcome"><div class="val">hrs <small>&rarr;</small> min</div><div class="why">manual data entry collapsed from hours to minutes per enrollment</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="case-head">
+        <span class="case-num">02</span>
+        <h3>Reading every letter payers send</h3>
+        <div class="case-meta"><span class="meta-chip">ASSURED HEALTH</span><span class="meta-chip">2025</span><span class="meta-chip">MULTI-AGENT SYSTEMS</span></div>
+      </div>
+      <div class="case-body">
+        <div class="narr">
+          <p class="label">The problem</p>
+          <p>Payers respond by email. Thousands a month, each meaning something different: a status update, a document request, an enrollment confirmation, a follow-up.</p>
+          <p class="label">What I built</p>
+          <p>Architected a <b>multi-agent correspondence system</b>: an LLM classifier routes every inbound email by intent to specialized agents, each engineered to execute its workflow end to end.</p>
+        </div>
+        <div class="outcomes">
+          <div class="outcome"><div class="val">10x</div><div class="why">faster PEAR (payer enrollment response) turnaround</div></div>
+          <div class="outcome"><div class="val">0</div><div class="why">SLA misses on enrollment cycles, down from routine</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="case-head">
+        <span class="case-num">03</span>
+        <h3>The voice agent that calls payers back</h3>
+        <div class="case-meta"><span class="meta-chip">ASSURED HEALTH</span><span class="meta-chip">2025</span><span class="meta-chip">VOICE AI · VAPI / BLAND</span></div>
+      </div>
+      <div class="case-body">
+        <div class="narr">
+          <p class="label">The problem</p>
+          <p>Verifying enrollment means calling payer phone lines, sitting on hold, and asking the same five questions, all day, every day.</p>
+          <p class="label">What I built</p>
+          <p>Launched a <b>production voice AI agent</b> that autonomously verifies enrollment status, retrieves provider IDs, and confirms demographics under a strict verify-first compliance policy.</p>
+        </div>
+        <div class="outcomes">
+          <div class="outcome"><div class="val">100<small>%</small></div><div class="why">of the manual call workflow replaced by an autonomous agent</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="case-head">
+        <span class="case-num">04</span>
+        <h3>Documents that read themselves</h3>
+        <div class="case-meta"><span class="meta-chip">ASSURED HEALTH</span><span class="meta-chip">2025</span><span class="meta-chip">MULTI-MODEL ROUTING</span></div>
+      </div>
+      <div class="case-body">
+        <div class="narr">
+          <p class="label">The problem</p>
+          <p>Credentialing PDFs. Hundreds of fields. Zero tolerance for a wrong NPI or a missed date.</p>
+          <p class="label">What I built</p>
+          <p>Shipped a <b>multi-model document-understanding agent</b> that routes across GPT-4, Claude, and custom fine-tuned models for field-level extraction and mapping into credentialing forms.</p>
+        </div>
+        <div class="outcomes">
+          <div class="outcome"><div class="val">-50<small>%</small></div><div class="why">operational cost on credentialing document processing</div></div>
+          <div class="outcome"><div class="val">95<small>%+</small></div><div class="why">field-level extraction accuracy in production</div></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="earlier">
+      <div class="mini reveal">
+        <h4>Pre-Visit Summary</h4>
+        <div class="org">Innovaccer · 2024</div>
+        <p>0-to-1 LLM product over unstructured EHR data, surfacing point-of-care insights. $2M in new revenue and measurably lower cognitive load for providers, grounded by RAG across Epic, Athena, and Cerner.</p>
+      </div>
+      <div class="mini reveal">
+        <h4>Real-Time Benefit Check</h4>
+        <div class="org">Thirty Madison · 2023</div>
+        <p>Launched via DoseSpot and Surescripts integrations, enabling a UnitedHealthcare partnership and growing payer coverage to 60M+ lives. Plus LLM insurance-card transcription that cut ops overhead 50% and lifted patient conversion 10%.</p>
+      </div>
+      <div class="mini reveal">
+        <h4>Developer tools, done right</h4>
+        <div class="org">MathWorks · 2018 — 2022</div>
+        <p>Product strategy for B2C web tools in the MATLAB family: 10% developer productivity gain, fewer released bugs, and a research-automation app that lifted product NPS from 40 to 60.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="kicker reveal">Experience</p>
+    <h2 class="reveal">The full run</h2>
+    <div class="jobs">
+      <div class="job reveal">
+        <div class="dates">JUN 2025 — PRESENT</div>
+        <div>
+          <div class="role">Director, Product Management — AI/ML</div>
+          <div class="org">Assured Health · Pune, India</div>
+          <p class="desc">Leading AI/ML strategy for a 15-engineer org in agentic credentialing automation. Built the AI portfolio framework behind 10x cost-effectiveness and the eval, A/B, and human-in-the-loop infrastructure driving a 40% post-launch performance lift.</p>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="dates">AUG 2024 — APR 2025</div>
+        <div>
+          <div class="role">Senior Product Manager — Provider Copilot Strategy</div>
+          <div class="org">Innovaccer · Noida, India</div>
+          <p class="desc">0-to-1 LLM products for providers: pre-visit summaries, clinical decision support, care-gap detection, and FHIR-compliant multi-tenant data architecture across major EHRs.</p>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="dates">MAY 2022 — JUL 2024</div>
+        <div>
+          <div class="role">Lead Technical Product Manager — ML, Care, Revenue Cycle</div>
+          <div class="org">Thirty Madison · San Francisco, CA</div>
+          <p class="desc">LLM systems for insurance-card transcription and provider messaging, care fees across a $100M+ brand, Real-Time Benefit Check to 60M+ covered lives, and a unified FHIR platform migration.</p>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="dates">JAN 2018 — APR 2022</div>
+        <div>
+          <div class="role">Platform Product Manager</div>
+          <div class="org">MathWorks · Boston, MA</div>
+          <p class="desc">End-to-end delivery for B2C web developer tools in the MATLAB family, plus a research-automation web app built with the UX organization.</p>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="dates">2017 — 2018</div>
+        <div>
+          <div class="role">M.S. Engineering Management</div>
+          <div class="org">Northeastern University · Boston, MA</div>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="dates">2010 — 2014</div>
+        <div>
+          <div class="role">B.E. Electronics</div>
+          <div class="org">University of Pune · Pune, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="kicker reveal">Toolkit</p>
+    <h2 class="reveal">How I work</h2>
+    <div class="skills">
+      <div class="skill reveal">
+        <h4>AI &amp; Agentic Systems</h4>
+        <p>Multi-agent orchestration, tool use and function calling, browser-automation agents, voice AI agents, computer vision, human-in-the-loop systems.</p>
+      </div>
+      <div class="skill reveal">
+        <h4>AI/ML Methods &amp; Tooling</h4>
+        <p>LLMs (GPT-4, Claude), RAG, fine-tuning, prompt engineering, online and offline evals, embeddings, MLOps, A/B testing for AI, Vapi, Bland, OpenAI and Anthropic APIs.</p>
+      </div>
+      <div class="skill reveal">
+        <h4>Healthcare Domain</h4>
+        <p>FHIR, HIPAA, EHR integration (Epic, Athena, Cerner), payer enrollment, credentialing, revenue cycle management, value-based care.</p>
+      </div>
+      <div class="skill reveal">
+        <h4>Foundations</h4>
+        <p>0-to-1 launches, GTM strategy, KPI definition, cross-functional leadership. Under the hood: GraphQL, SQL, Python, JavaScript, MongoDB, Snowflake, Looker.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="contact">
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center">Contact</p>
+    <h2 class="reveal">The best products start with a <em>conversation.</em></h2>
+    <p class="sub reveal">Open to conversations about AI product leadership, agentic systems in regulated industries, and healthcare's paperwork problem.</p>
+    <div class="contact-row reveal">
+      <a class="btn fill" href="mailto:t.khandelwal.r@gmail.com">t.khandelwal.r@gmail.com</a>
+      <a class="btn line" href="https://www.linkedin.com/in/tushar-khandelwal/" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legal">
+      <span>&copy; 2026 Tushar Khandelwal</span>
+      <span>Built the way I build products: one page, one story, no filler.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const prog=document.getElementById('progress'),nav=document.getElementById('nav');
+addEventListener('scroll',()=>{
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  prog.style.width=(max?h.scrollTop/max*100:0)+'%';
+  nav.classList.toggle('scrolled',h.scrollTop>24);
+},{passive:true});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('.navlinks a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const navIo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('active',j===i))}})},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>s&&navIo.observe(s));
+</script>
+</body>
+</html>
