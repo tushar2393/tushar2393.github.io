@@ -85,13 +85,14 @@ def build_home():
     cases = ''
     for cse in C['cases']:
         res = ''.join(f'<p><strong>{PH(r["value"])}</strong> {PH(r["label"])}</p>' for r in cse['results'])
+        res_html = '<p class="lbl">Result</p>'+res if res else ''
         cases += f'''<article class="case reveal" id="{E(cse['slug'])}">
   <div class="case-txt">
     <p class="meta">{E(cse['company'])} &middot; {E(cse['year'])}</p>
     <h3>{E(cse['title'])}</h3>
     <p class="lbl">The problem</p><p>{PH(cse['problem'])}</p>
     <p class="lbl">What I built</p><p>{PH(cse['built'])}</p>
-    <p class="lbl">Result</p>{res}
+    {res_html}
     <a class="more" href="/work/{E(cse['slug'])}/">Read the full case &rarr;</a>
   </div>
   <div class="case-vis"><div class="ph-visual">[PLACEHOLDER: screenshot, diagram, or short muted loop (MP4/WebM under 1.5MB, poster image, lazy-loaded)]</div></div>
@@ -101,7 +102,7 @@ def build_home():
     now_cards = ''
     for b in C['building_now']:
         link = b['link']
-        link_html = f'<a href="{E(link)}" rel="noopener">{E(link)}</a>' if not link.startswith('[PLACEHOLDER') else f'<span class="ph">{E(link)}</span>'
+        link_html = f'<a href="{E(link)}" rel="noopener">{E(link)}</a>' if link and not link.startswith('[PLACEHOLDER') else (f'<span class="ph">{E(link)}</span>' if link.startswith('[PLACEHOLDER') else '')
         now_cards += f'<article class="now-card reveal"><h3>{E(b["name"])}</h3><p>{PH(b["text"])}</p>{link_html}</article>'
     t = C['testimonials']
     tsec = ''
@@ -147,7 +148,7 @@ def build_home():
 <section id="work"><div class="wrap">
   <p class="kicker">Selected work</p>
   <h2>Production agents, with the numbers they earned</h2>
-  <p class="sec-lede">Every figure comes from a system running in production. [PLACEHOLDER: add visuals when ready]</p>
+  <p class="sec-lede">Every figure comes from a system running in production.</p>
   <div style="margin-top:40px">{cases}</div>
   <p class="kicker" style="margin-top:48px">Earlier</p>
   <div class="earlier">{earlier}</div>
@@ -171,7 +172,10 @@ def build_home():
 # ---------- case page ----------
 def build_case(cse):
     constraints = ''.join(f'<li>{PH(x)}</li>' for x in cse['constraints'])
-    results = ''.join(f'<div class="res"><b>{PH(r["value"])}</b><span>{PH(r["label"])} &middot; baseline: {PH(r.get("baseline","[PLACEHOLDER: baseline]"))}</span></div>' for r in cse['results'])
+    results = ''.join(f'<div class="res"><b>{PH(r["value"])}</b><span>{PH(r["label"])}</span></div>' for r in cse['results'])
+    meas = f'<h2>How it was measured</h2><p>{PH(cse["measured"])}</p>' if cse.get('measured') else ''
+    res_sec = f'<h2>Results</h2><div class="results-list">{results}</div>' if results else ''
+    diff = f'<h2>What I\'d do differently</h2><p>{PH(cse["differently"])}</p>' if cse.get('differently') else ''
     body = f'''<article class="article">
   <p class="meta">Work &middot; {E(cse['company'])} &middot; {E(cse['year'])}</p>
   <h1>{E(cse['title'])}</h1>
@@ -180,9 +184,9 @@ def build_case(cse):
   <h2>Constraints</h2><ul>{constraints}</ul>
   <h2>What I built</h2><p>{PH(cse['built'])}</p>
   <div class="ph-visual" style="margin:24px 0">[PLACEHOLDER: architecture diagram, simple SVG, agent + human-in-the-loop flow]</div>
-  <h2>How it was measured</h2><p>{PH(cse['measured'])}</p>
-  <h2>Results</h2><div class="results-list">{results}</div>
-  <h2>What I'd do differently</h2><p>{PH(cse['differently'])}</p>
+  {meas}
+  {res_sec}
+  {diff}
   <div class="cta-panel"><h2>Building something like this?</h2><p>Let's find out if I can move your bottleneck.</p>
   <div class="cta-row"><a class="btn btn-primary" data-cta="book" href="{E(S['booking'])}">Book a 20-min call</a><a class="btn btn-ghost" data-cta="email" href="mailto:{E(S['email'])}">Email me</a></div></div>
 </article>'''
@@ -274,7 +278,7 @@ write('/writing/feed.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
   <title>{E(C['writing']['posts'][0]['title'])}</title>
   <link>{S['url'].rstrip('/')}/writing/</link>
   <description>{E(C['writing']['posts'][0]['excerpt'])}</description>
-  <pubDate>[PLACEHOLDER: date]</pubDate>
+  <pubDate>Thu, 03 Dec 2026 00:00:00 +0530</pubDate>
 </item>
 </channel></rss>''')
 print('built:', sorted(os.path.relpath(os.path.join(r,f),ROOT) for r,_,fs in os.walk(ROOT) for f in fs if not f.startswith('.') and 'fonts' not in r and 'img' not in r))

@@ -5,11 +5,11 @@
     "name": "Tushar Khandelwal",
     "email": "t.khandelwal.r@gmail.com",
     "linkedin": "https://www.linkedin.com/in/tushar-khandelwal/",
-    "x": "[PLACEHOLDER: X profile URL]",
+    "x": "https://x.com/trk077",
     "github": "https://github.com/tushar2393",
-    "booking": "[PLACEHOLDER: Cal.com or Calendly booking URL]",
-    "reply_note": "[PLACEHOLDER: e.g. I reply within 24 hours]",
-    "status_chip": "Taking on [PLACEHOLDER: 1-2] founder partnerships [PLACEHOLDER: month year]",
+    "booking": "https://calendar.app.google/PA7z7cMK4tQrgRi56",
+    "reply_note": "I'll reply within 24 hours",
+    "status_chip": "Taking on 2 founder partnerships starting January 2027",
     "headshot_alt": "Headshot of Tushar Khandelwal",
     "resume_pdf": "/resume.pdf",
     "analytics_domain": "tushar2393.github.io"
@@ -97,20 +97,16 @@
         "Human-in-the-loop checkpoints where the stakes are highest"
       ],
       "built": "I designed and shipped an agentic browser co-pilot that reads a portal the way a person does: LLM-driven page understanding for layout and labels, computer vision for the parts DOM parsing misses, and tool-use orchestration to fill, submit, and verify. Where a wrong field is expensive, the agent stops and asks a human.",
-      "measured": "[PLACEHOLDER: how it was measured, e.g. held-out portal test set, weekly eval suite, A/B on live enrollments]",
       "results": [
         {
           "value": "10x",
-          "label": "productivity gain on automated workflows",
-          "baseline": "[PLACEHOLDER: baseline, e.g. enrollments per operator per day before the agent]"
+          "label": "cost-effectiveness across automated workflows"
         },
         {
-          "value": "Hours to minutes",
-          "label": "manual data entry per enrollment",
-          "baseline": "[PLACEHOLDER: baseline minutes per enrollment]"
+          "value": "$10M",
+          "label": "ARR for the 0-to-1 credentialing business"
         }
-      ],
-      "differently": "[PLACEHOLDER: what you'd do differently, one honest paragraph]"
+      ]
     },
     {
       "slug": "payer-correspondence",
@@ -131,20 +127,7 @@
         "Compliance: patient and provider data stays inside the system"
       ],
       "built": "I architected a multi-agent correspondence system: an LLM classifier routes every inbound payer email by intent, and each intent hands off to a specialised agent engineered to execute its workflow end to end, from document requests to enrollment confirmations.",
-      "measured": "[PLACEHOLDER: how it was measured, e.g. routing accuracy on labelled samples, PEAR turnaround dashboard]",
-      "results": [
-        {
-          "value": "10x faster",
-          "label": "PEAR (payer enrollment response) turnaround",
-          "baseline": "[PLACEHOLDER: baseline turnaround, e.g. days before the system]"
-        },
-        {
-          "value": "Zero",
-          "label": "SLA misses on enrollment cycles",
-          "baseline": "[PLACEHOLDER: baseline SLA miss rate]"
-        }
-      ],
-      "differently": "[PLACEHOLDER: what you'd do differently, one honest paragraph]"
+      "results": []
     },
     {
       "slug": "voice-agent",
@@ -166,15 +149,7 @@
         "Payer phone systems are hostile by design"
       ],
       "built": "I launched a production voice AI agent on Vapi and Bland infrastructure that autonomously calls payers to verify enrollment status, retrieve provider IDs, and confirm demographics, under a strict verify-first policy where the agent confirms what it heard before acting on it.",
-      "measured": "[PLACEHOLDER: how it was measured, e.g. verification accuracy vs human spot checks, call deflection rate]",
-      "results": [
-        {
-          "value": "Fully replaced",
-          "label": "the manual payer call workflow",
-          "baseline": "[PLACEHOLDER: baseline, e.g. calls per week handled by the team]"
-        }
-      ],
-      "differently": "[PLACEHOLDER: what you'd do differently, one honest paragraph]"
+      "results": []
     },
     {
       "slug": "document-agent",
@@ -195,20 +170,7 @@
         "Cost per document scales with volume"
       ],
       "built": "I shipped a multi-model document-understanding agent that routes each extraction across GPT-4, Claude, and custom fine-tuned models, mapping fields into credentialing forms with per-field confidence rather than one model for everything.",
-      "measured": "[PLACEHOLDER: how it was measured, e.g. field-level accuracy on a labelled eval set, cost per document]",
-      "results": [
-        {
-          "value": "-50%",
-          "label": "operational cost on credentialing document processing",
-          "baseline": "[PLACEHOLDER: baseline cost per document or per month]"
-        },
-        {
-          "value": "95%+",
-          "label": "field-level extraction accuracy in production",
-          "baseline": "[PLACEHOLDER: single-model accuracy before routing]"
-        }
-      ],
-      "differently": "[PLACEHOLDER: what you'd do differently, one honest paragraph]"
+      "results": []
     }
   ],
   "earlier": [
@@ -261,8 +223,8 @@
     },
     {
       "name": "Airtribe mentoring + AI workshops",
-      "text": "Mentor with Airtribe and running AI education workshops. [PLACEHOLDER: workshop names, dates, attendee counts]",
-      "link": "[PLACEHOLDER: Airtribe or workshop link]"
+      "text": "Mentor with Airtribe and running AI education workshops: Building AI agents using Claude, Build automations using n8n, and Building Voice Agents, ~100 attendees each.",
+      "link": ""
     }
   ],
   "testimonials": {
@@ -358,7 +320,7 @@
     }
   ],
   "now_page": {
-    "updated": "[PLACEHOLDER: last updated date]",
+    "updated": "December 2026",
     "sections": [
       {
         "title": "Building at work",
@@ -370,7 +332,7 @@
       },
       {
         "title": "Teaching",
-        "text": "Mentor with Airtribe and running AI education workshops [PLACEHOLDER: workshop names, dates, attendee counts]."
+        "text": "Mentor with Airtribe and running AI education workshops: Building AI agents using Claude, Build automations using n8n, and Building Voice Agents, ~100 attendees each."
       },
       {
         "title": "Reading",
@@ -378,7 +340,7 @@
       },
       {
         "title": "Based in",
-        "text": "Pune, India, working US hours [PLACEHOLDER: adjust if needed]."
+        "text": "Pune, India, working US hours."
       }
     ]
   },
