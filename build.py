@@ -208,8 +208,7 @@ def build_about():
   <div class="timeline">{tl}</div>
   <h2>The toolkit</h2>
   <div class="grid3" style="grid-template-columns:repeat(2,1fr);margin-top:24px">{tools}</div>
-  <h2>R&eacute;sum&eacute;</h2>
-  <p><span class="ph">{E(S['resume_pdf'])}</span> [PLACEHOLDER: add resume.pdf to the repo root and link it]</p>
+
   <div class="cta-panel"><h2>Working on something adjacent?</h2><p>Always happy to talk healthcare ops, agents, or hiring builders.</p>
   <div class="cta-row"><a class="btn btn-primary" data-cta="book" href="{E(S['booking'])}">Book a 20-min call</a><a class="btn btn-ghost" data-cta="email" href="mailto:{E(S['email'])}">Email me</a></div></div>
 </article>'''
