@@ -9,7 +9,6 @@
     "github": "https://github.com/tushar2393",
     "booking": "https://calendar.app.google/PA7z7cMK4tQrgRi56",
     "reply_note": "I'll reply within 24 hours",
-    "status_chip": "Taking on 2 founder partnerships starting January 2027",
     "headshot_alt": "Headshot of Tushar Khandelwal",
     "resume_pdf": "/resume.pdf",
     "analytics_domain": "tushar2393.github.io"
@@ -197,7 +196,17 @@
         "Cost per document scales with volume"
       ],
       "built": "I shipped a multi-model document-understanding agent that routes each extraction across GPT-4, Claude, and custom fine-tuned models, mapping fields into credentialing forms with per-field confidence rather than one model for everything.",
-      "results": []
+      "results": [],
+      "visual": {
+        "src": "/assets/img/document-agent-poster.webp",
+        "alt": "The Texas standardized credentialing application auto-filled from the source documents"
+      },
+      "video": {
+        "src": "/assets/img/document-agent-demo.webm",
+        "poster": "/assets/img/document-agent-poster.webp",
+        "alt": "Screen recording: the agent auto-fills the Texas standardized credentialing application, then a reviewer course-corrects a field and saves the feedback",
+        "caption": "The agent fills the application end to end; a reviewer course-corrects any field it got wrong and the feedback is saved against that field."
+      }
     }
   ],
   "earlier": [

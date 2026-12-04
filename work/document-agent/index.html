@@ -43,7 +43,7 @@
   <h2>The problem</h2><p>Credentialing PDFs, hundreds of fields each, zero tolerance for a wrong NPI or a missed date.</p>
   <h2>Constraints</h2><ul><li>Field-level accuracy matters more than document-level fluency</li><li>No single model wins on every field type</li><li>Output feeds a compliance-sensitive pipeline</li><li>Cost per document scales with volume</li></ul>
   <h2>What I built</h2><p>I shipped a multi-model document-understanding agent that routes each extraction across GPT-4, Claude, and custom fine-tuned models, mapping fields into credentialing forms with per-field confidence rather than one model for everything.</p>
-  <div class="ph-visual" style="margin:24px 0"><span class="ph">[PLACEHOLDER: screenshot, diagram, or short muted loop (MP4/WebM under 1.5MB, poster image, lazy-loaded)]</span></div>
+  <div style="margin:24px 0"><figure class="car-slide" style="width:100%"><video src="/assets/img/document-agent-demo.webm" poster="/assets/img/document-agent-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: the agent auto-fills the Texas standardized credentialing application, then a reviewer course-corrects a field and saves the feedback" class="case-shot"></video><figcaption class="car-cap">The agent fills the application end to end; a reviewer course-corrects any field it got wrong and the feedback is saved against that field.</figcaption></figure></div>
   
   
   

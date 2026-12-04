@@ -24,6 +24,13 @@ def car_html(cse):
             '<button type="button" class="car-btn car-next" aria-label="Next slide">&#8594;</button></div></div>')
 
 def vis_html(cse, margin=False):
+    vid = cse.get('video')
+    if vid:
+        vtag = ('<video src="'+E(vid['src'])+'" poster="'+E(vid['poster'])+'" autoplay muted loop playsinline '
+                'preload="metadata" aria-label="'+E(vid['alt'])+'" class="case-shot"></video>')
+        cap = '<figcaption class="car-cap">'+PH(vid.get('caption',''))+'</figcaption>' if vid.get('caption') else ''
+        inner = '<figure class="car-slide" style="width:100%">'+vtag+cap+'</figure>'
+        return '<div style="margin:24px 0">'+inner+'</div>' if margin else inner
     v = cse.get('visual') or (cse.get('visuals') or [None])[0]
     if not v:
         inner = '[PLACEHOLDER: screenshot, diagram, or short muted loop (MP4/WebM under 1.5MB, poster image, lazy-loaded)]'
@@ -145,10 +152,11 @@ def build_home():
                             {"@type": "CollegeOrUniversity", "name": "University of Pune"}],
               "sameAs": [S['linkedin']], "url": S['url'].rstrip('/') + '/',
               "image": S['url'].rstrip('/') + '/assets/img/og.png'}
+    chip_html = ('<p class="status mono">'+PH(S['status_chip'])+'</p>') if S.get('status_chip') else ''
     body = f'''<div class="wrap">
   <div class="hero">
     <div class="hero-copy reveal in">
-      <p class="status mono">{PH(S['status_chip'])}</p>
+      {chip_html}
       <h1>{italicize(C['positioning_a'], C['positioning_italic_word'])}</h1>
       <p class="subline">{PH(C['subline'])}</p>
       {cta_row()}
