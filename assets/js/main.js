@@ -44,3 +44,20 @@
     a.addEventListener('click',function(){track('CTA Click',{cta:a.getAttribute('data-cta'),page:location.pathname});});
   });
 })();
+
+// case carousels
+document.querySelectorAll('[data-carousel]').forEach(function(c){
+  var track=c.querySelector('.car-track'), slides=[].slice.call(track.children),
+      dots=c.querySelector('.car-dots'), prev=c.querySelector('.car-prev'), next=c.querySelector('.car-next');
+  slides.forEach(function(_,i){
+    var d=document.createElement('button'); d.setAttribute('aria-label','Slide '+(i+1));
+    d.addEventListener('click',function(){track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})});
+    dots.appendChild(d);
+  });
+  function idx(){return Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth)))}
+  function go(i){track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})}
+  prev&&prev.addEventListener('click',function(){go(idx()-1)});
+  next&&next.addEventListener('click',function(){go(idx()+1)});
+  function sync(){var i=idx();[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)})}
+  track.addEventListener('scroll',sync,{passive:true}); sync();
+});

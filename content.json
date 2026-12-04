@@ -127,7 +127,34 @@
         "Compliance: patient and provider data stays inside the system"
       ],
       "built": "I architected a multi-agent correspondence system: an LLM classifier routes every inbound payer email by intent, and each intent hands off to a specialised agent engineered to execute its workflow end to end, from document requests to enrollment confirmations.",
-      "results": []
+      "results": [],
+      "visuals": [
+        {
+          "src": "/assets/img/payer-correspondence-1.webp",
+          "alt": "AI Email Reply review queue showing classified payer emails with confidence scores and reasons",
+          "caption": "The review queue: every inbound payer email, classified, with a confidence score and the model's stated reason."
+        },
+        {
+          "src": "/assets/img/payer-correspondence-2.webp",
+          "alt": "Email Activity drawer opening over the review queue, loading the draft and history for a request",
+          "caption": "Opening a request loads its Email Activity drawer: the full draft and reply history for that thread."
+        },
+        {
+          "src": "/assets/img/payer-correspondence-3.webp",
+          "alt": "Reviewer selecting the Completed classification cell in the queue to correct it",
+          "caption": "A reviewer selects a classification to correct it inline, with the model's confidence sitting right beside it."
+        },
+        {
+          "src": "/assets/img/payer-correspondence-4.webp",
+          "alt": "Classification column header selected in the review queue, sort and filter icons visible",
+          "caption": "Sorting and filtering on every column keep a month of payer mail navigable."
+        },
+        {
+          "src": "/assets/img/payer-correspondence-5.webp",
+          "alt": "Full-width review queue view showing request dates, classifications and pagination",
+          "caption": "Full-width view with dates and pagination, so any request can be traced back through the month."
+        }
+      ]
     },
     {
       "slug": "voice-agent",

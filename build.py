@@ -11,8 +11,20 @@ def E(s): return html.escape(str(s), quote=True)
 def PH(s):
     s = E(s)
     return re.sub(r'\[PLACEHOLDER:[^\]]*\]', lambda m: '<span class="ph">'+m.group(0)+'</span>', s)
+def car_html(cse):
+    vs = cse.get('visuals')
+    if not vs:
+        return vis_html(cse, margin=True)
+    slides = ''.join(
+        '<figure class="car-slide"><img src="'+E(v["src"])+'" alt="'+E(v["alt"])+'" loading="lazy" decoding="async">'
+        '<figcaption>'+PH(v["caption"])+'</figcaption></figure>' for v in vs)
+    return ('<div class="carousel" data-carousel><div class="car-track">'+slides+'</div>'
+            '<div class="car-foot"><button type="button" class="car-btn car-prev" aria-label="Previous slide">&#8592;</button>'
+            '<div class="car-dots"></div>'
+            '<button type="button" class="car-btn car-next" aria-label="Next slide">&#8594;</button></div></div>')
+
 def vis_html(cse, margin=False):
-    v = cse.get('visual')
+    v = cse.get('visual') or (cse.get('visuals') or [None])[0]
     if not v:
         inner = '[PLACEHOLDER: screenshot, diagram, or short muted loop (MP4/WebM under 1.5MB, poster image, lazy-loaded)]'
         style = ' style="margin:24px 0"' if margin else ''
@@ -182,7 +194,7 @@ def build_home():
 
 # ---------- case page ----------
 def build_case(cse):
-    vis = vis_html(cse, margin=True)
+    vis = car_html(cse)
     constraints = ''.join(f'<li>{PH(x)}</li>' for x in cse['constraints'])
     results = ''.join(f'<div class="res"><b>{PH(r["value"])}</b><span>{PH(r["label"])}</span></div>' for r in cse['results'])
     meas = f'<h2>How it was measured</h2><p>{PH(cse["measured"])}</p>' if cse.get('measured') else ''
