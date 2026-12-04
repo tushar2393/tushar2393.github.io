@@ -104,6 +104,8 @@ h2{font-size:clamp(30px,4vw,44px);max-width:24ch}
 .case-txt .more{display:inline-block;margin-top:14px;font-weight:600;font-size:14.5px}
 .case-vis{padding:34px 36px;display:flex;align-items:stretch}
 .case-vis .ph-visual{flex:1;min-height:100%}
+.case-vis .case-shot{flex:1;width:100%;height:auto;display:block;border-radius:14px}
+.case-shot{width:100%;height:auto;display:block;border-radius:14px}
 .earlier{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
 .earlier .card{background:transparent}
 .earlier .card h3{font-size:19px}

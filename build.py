@@ -11,6 +11,16 @@ def E(s): return html.escape(str(s), quote=True)
 def PH(s):
     s = E(s)
     return re.sub(r'\[PLACEHOLDER:[^\]]*\]', lambda m: '<span class="ph">'+m.group(0)+'</span>', s)
+def vis_html(cse, margin=False):
+    v = cse.get('visual')
+    if not v:
+        inner = '[PLACEHOLDER: screenshot, diagram, or short muted loop (MP4/WebM under 1.5MB, poster image, lazy-loaded)]'
+        style = ' style="margin:24px 0"' if margin else ''
+        return '<div class="ph-visual"'+style+'>'+PH(inner)+'</div>'
+    img = ('<img src="'+E(v["src"])+'" alt="'+E(v["alt"])+'" loading="lazy" '
+           'decoding="async" class="case-shot">')
+    return '<div style="margin:24px 0">'+img+'</div>' if margin else img
+
 def italicize(text, word):
     idx = text.find(word)
     if idx == -1: return E(text)
@@ -86,6 +96,7 @@ def build_home():
     for cse in C['cases']:
         res = ''.join(f'<p><strong>{PH(r["value"])}</strong> {PH(r["label"])}</p>' for r in cse['results'])
         res_html = '<p class="lbl">Result</p>'+res if res else ''
+        vis = vis_html(cse)
         cases += f'''<article class="case reveal" id="{E(cse['slug'])}">
   <div class="case-txt">
     <p class="meta">{E(cse['company'])} &middot; {E(cse['year'])}</p>
@@ -95,7 +106,7 @@ def build_home():
     {res_html}
     <a class="more" href="/work/{E(cse['slug'])}/">Read the full case &rarr;</a>
   </div>
-  <div class="case-vis"><div class="ph-visual">[PLACEHOLDER: screenshot, diagram, or short muted loop (MP4/WebM under 1.5MB, poster image, lazy-loaded)]</div></div>
+  <div class="case-vis">{vis}</div>
 </article>'''
     earlier = ''.join(f'<article class="card reveal"><h3>{E(e["title"])}</h3><p class="org">{E(e["org"])} &middot; {E(e["years"])}</p><p>{PH(e["text"])}</p></article>' for e in C['earlier'])
     steps = ''.join(f'<div class="step reveal"><span class="n">{E(s["n"])}</span><h3>{E(s["title"])}</h3><p>{PH(s["text"])}</p></div>' for s in C['steps'])
@@ -171,6 +182,7 @@ def build_home():
 
 # ---------- case page ----------
 def build_case(cse):
+    vis = vis_html(cse, margin=True)
     constraints = ''.join(f'<li>{PH(x)}</li>' for x in cse['constraints'])
     results = ''.join(f'<div class="res"><b>{PH(r["value"])}</b><span>{PH(r["label"])}</span></div>' for r in cse['results'])
     meas = f'<h2>How it was measured</h2><p>{PH(cse["measured"])}</p>' if cse.get('measured') else ''
@@ -183,7 +195,7 @@ def build_case(cse):
   <h2>The problem</h2><p>{PH(cse['problem'])}</p>
   <h2>Constraints</h2><ul>{constraints}</ul>
   <h2>What I built</h2><p>{PH(cse['built'])}</p>
-  <div class="ph-visual" style="margin:24px 0">[PLACEHOLDER: architecture diagram, simple SVG, agent + human-in-the-loop flow]</div>
+  {vis}
   {meas}
   {res_sec}
   {diff}

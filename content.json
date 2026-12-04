@@ -102,7 +102,11 @@
           "value": "$10M",
           "label": "ARR for the 0-to-1 credentialing business"
         }
-      ]
+      ],
+      "visual": {
+        "src": "/assets/img/browser-agent-visual.webp",
+        "alt": "The Looking Glass browser extension auto-filling a provider credentialing application from a provider profile"
+      }
     },
     {
       "slug": "payer-correspondence",
