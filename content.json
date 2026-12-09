@@ -249,13 +249,20 @@
   "building_now": [
     {
       "name": "UniIntel",
-      "text": "[PLACEHOLDER: one-line description]",
-      "link": "[PLACEHOLDER: UniIntel link, or say in private beta]"
+      "text": "My side venture. Uniintel cuts prior-auth and referral busywork for specialty clinics - packet prep, referral chase, and inbox triage wired into the EHR, portals, fax and email they already run, with human sign-off before clinical submit. I'm hunting for the first customers and answers on GTM, sales, and marketing.",
+      "link": "https://uniintel.org",
+      "link_label": "uniintel.org"
     },
     {
       "name": "AI WhatsApp receptionist for clinics",
-      "text": "[PLACEHOLDER: one-line description]",
-      "link": "[PLACEHOLDER: demo link]"
+      "text": "A WhatsApp receptionist for clinics that answers, books appointments 24/7, and shows the clinic every booking. Answers in Hindi and Hinglish too.",
+      "link": "https://x.com/trk077/status/2115025866225029277",
+      "link_label": "Watch the demo on X",
+      "video": {
+        "src": "/assets/img/whatsapp-receptionist-demo.webm",
+        "poster": "/assets/img/whatsapp-receptionist-poster.webp",
+        "alt": "Demo: a clinic WhatsApp receptionist booking an appointment in Hinglish, and the clinic dashboard of new enquiries"
+      }
     },
     {
       "name": "Airtribe mentoring + AI workshops",

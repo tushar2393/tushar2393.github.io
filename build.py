@@ -133,7 +133,14 @@ def build_home():
     for b in C['building_now']:
         link = b['link']
         link_html = f'<a href="{E(link)}" rel="noopener">{E(link)}</a>' if link and not link.startswith('[PLACEHOLDER') else (f'<span class="ph">{E(link)}</span>' if link.startswith('[PLACEHOLDER') else '')
-        now_cards += f'<article class="now-card reveal"><h3>{E(b["name"])}</h3><p>{PH(b["text"])}</p>{link_html}</article>'
+        media = ''
+        if b.get('video'):
+            v = b['video']
+            media = ('<div class="now-media"><video src="'+E(v['src'])+'" poster="'+E(v['poster'])+'" '
+                     'autoplay muted loop playsinline preload="metadata" aria-label="'+E(v['alt'])+'"></video></div>')
+        label = b.get('link_label') or E(link)
+        link_html2 = f'<a href="{E(link)}" rel="noopener">{E(label)}</a>' if link and not link.startswith('[PLACEHOLDER') else (f'<span class="ph">{E(link)}</span>' if link.startswith('[PLACEHOLDER') else '')
+        now_cards += f'<article class="now-card reveal">{media}<h3>{E(b["name"])}</h3><p>{PH(b["text"])}</p>{link_html2}</article>'
     t = C['testimonials']
     tsec = ''
     if t.get('enabled'):

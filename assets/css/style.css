@@ -214,3 +214,6 @@ html.js .reveal.in{opacity:1;transform:none}
 .car-dots{display:flex;gap:7px}
 .car-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--border);cursor:pointer}
 .car-dots button.on{background:var(--accent-text)}
+
+.now-media{margin:0 0 16px;text-align:center}
+.now-media video{max-height:440px;width:auto;max-width:100%;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--border);background:#000}
